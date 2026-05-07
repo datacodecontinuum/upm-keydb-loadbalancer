@@ -1,0 +1,14 @@
+192.168.5.153:30001
+{}
+192.168.5.153:30001
+{"2": {"set": 2, "get": 18}, "23": {"set": 0, "get": 2}, "5": {"set": 0, "get": 2}, "1": {"set": 2, "get": 47}, "11": {"set": 0, "get": 2}, "120": {"set": 1, "get": 0}, "3": {"set": 1, "get": 7}, "10": {"set": 0, "get": 1}, "7": {"set": 0, "get": 2}, "64": {"set": 0, "get": 1}, "6": {"set": 0, "get": 1}, "8": {"set": 0, "get": 2}, "4": {"set": 1, "get": 4}, "41": {"set": 0, "get": 1}, "20": {"set": 0, "get": 1}, "519": {"set": 0, "get": 1}, "14": {"set": 0, "get": 1}}
+192.168.5.153:30001
+{}
+
+curl -X POST http://blade150:8000/metrics -H 'Content-Type: application/json' -d '{"instance": "192.168.5.153:30001", "slots": ["2": {"set": 2, "get": 18}, "23": {"set": 0, "get": 2}, "5": {"set": 0, "get": 2}, "1": {"set": 2, "get": 47}, "11": {"set": 0, "get": 2}, "120": {"set": 1, "get": 0}, "3": {"set": 1, "get": 7}, "10": {"set": 0, "get": 1}, "7": {"set": 0, "get": 2}, "64": {"set": 0, "get": 1}, "6": {"set": 0, "get": 1}, "8": {"set": 0, "get": 2}, "4": {"set": 1, "get": 4}, "41": {"set": 0, "get": 1}, "20": {"set": 0, "get": 1}, "519": {"set": 0, "get": 1}, "14": {"set": 0, "get": 1}]}'
+
+curl -X POST http://blade150:8000/metrics -H 'Content-Type: application/json' -d '{"instance": "192.168.5.153:30001", "slots": {"2": {"set": 2, "get": 18}, "23": {"set": 0, "get": 2}}}'
+
+curl -X POST http://blade150:8000/metrics -H 'Content-Type: application/json' -d '{"instance": "192.168.5.154:30001", "slots": {"100": {"set": 2, "get": 18}, "245": {"set": 0, "get": 2}}}'
+
+curl -X POST http://blade150:8000/metrics -H 'Content-Type: application/json' -d '{"instance": "192.168.5.153:30001", "slots": {"10": {"set": 2, "get": 18}, "20": {"set": 0, "get": 2}}}'

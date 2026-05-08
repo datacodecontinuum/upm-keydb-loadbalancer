@@ -1,0 +1,12 @@
+groups:
+  - name: keydb_load_balancer
+    rules:
+      - alert: CPU_high_usage
+        expr: (100/redis_server_threads_total)*(rate(redis_cpu_sys_seconds_total[1m])+rate(redis_cpu_user_seconds_total[1m])) > 75
+        for: 3m
+      - alert: Mem_high_usage
+        expr: (redis_memory_used_bytes*100)/redis_memory_max_bytes > 75
+        for: 3m
+      - alert: Network_high_usage
+        expr: (100/1250)*((rate(node_network_receive_bytes_total{device=~"eth2" }[1m])+rate(node_network_transmit_bytes_total{device=~"eth2" }[1m]))/1024/1024) > 75
+        for: 3m
